@@ -11,6 +11,11 @@ const fontMono = Geist_Mono({
   variable: "--font-mono",
 })
 
+export const metadata = {
+  title: "JWT Decoder",
+  description: "Decode and analyze JWT tokens. View header, payload, signature, and token details.",
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
