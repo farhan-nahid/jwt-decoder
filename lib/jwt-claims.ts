@@ -50,7 +50,7 @@ export const HEADER_CLAIMS: Record<string, { name: string; description: string }
 
 export function getClaimInfo(
   claim: string,
-  isHeader: boolean = false
+  isHeader: boolean = false,
 ): { name: string; description: string } | null {
   const claims = isHeader ? HEADER_CLAIMS : STANDARD_CLAIMS;
   return claims[claim] || null;

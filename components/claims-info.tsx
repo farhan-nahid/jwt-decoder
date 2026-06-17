@@ -29,7 +29,9 @@ export function ClaimsInfo({ claims, isHeader = false }: ClaimsInfoProps) {
       {/* Standard Claims */}
       {standardClaims.length > 0 && (
         <div className="space-y-2">
-          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Standard Claims</p>
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
+            Standard Claims
+          </p>
           {standardClaims.map((claim) => {
             const info = getClaimInfo(claim, isHeader);
             const isExpanded = expandedClaim === claim;
@@ -47,7 +49,9 @@ export function ClaimsInfo({ claims, isHeader = false }: ClaimsInfoProps) {
                     <p className="font-mono text-xs font-semibold text-blue-600 dark:text-blue-400">
                       {claim}
                     </p>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">{info?.name}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400">
+                      {info?.name}
+                    </p>
                   </div>
                   {isExpanded ? (
                     <IconChevronUp size={16} className="text-slate-500" />
@@ -74,7 +78,9 @@ export function ClaimsInfo({ claims, isHeader = false }: ClaimsInfoProps) {
       {/* Custom Claims */}
       {customClaims.length > 0 && (
         <div className="space-y-2">
-          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Custom Claims</p>
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
+            Custom Claims
+          </p>
           {customClaims.map((claim) => {
             const isExpanded = expandedClaim === `custom-${claim}`;
 
@@ -91,7 +97,9 @@ export function ClaimsInfo({ claims, isHeader = false }: ClaimsInfoProps) {
                     <p className="font-mono text-xs font-semibold text-purple-600 dark:text-purple-400">
                       {claim}
                     </p>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">Custom Claim</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400">
+                      Custom Claim
+                    </p>
                   </div>
                   {isExpanded ? (
                     <IconChevronUp size={16} className="text-slate-500" />

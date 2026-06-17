@@ -13,8 +13,8 @@ export function JWTDecoderApp() {
   const [decoded, setDecoded] = useState<JWTDecoded | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
 
-  const handleDecode = (value:string) => {
-    setToken(value)
+  const handleDecode = (value: string) => {
+    setToken(value);
     const result = decodeJWT(value);
     setDecoded(result);
   };
@@ -35,9 +35,7 @@ export function JWTDecoderApp() {
       {/* Left Panel - Input */}
       <div className="flex w-full flex-col border-r border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-950 lg:w-1/2">
         <div className="mb-4">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-            JWT Token
-          </h2>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">JWT Token</h2>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Paste your JWT token below to decode it
           </p>
@@ -51,7 +49,6 @@ export function JWTDecoderApp() {
         />
 
         <div className="flex gap-2">
-          
           <JWTGenerator
             onGenerate={(newToken) => {
               setToken(newToken);
@@ -72,9 +69,7 @@ export function JWTDecoderApp() {
             <>
               {decoded.error ? (
                 <div className="rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-900 dark:bg-red-950">
-                  <p className="font-semibold text-red-800 dark:text-red-200">
-                    ✗ Error
-                  </p>
+                  <p className="font-semibold text-red-800 dark:text-red-200">✗ Error</p>
                   <p className="mt-2 text-sm text-red-700 dark:text-red-300">
                     {decoded.error}
                   </p>

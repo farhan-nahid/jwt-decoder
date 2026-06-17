@@ -62,7 +62,8 @@ export function TokenInfo({ token, payload }: TokenInfoProps) {
         <div className="flex-1">
           <p className="font-medium text-slate-700 dark:text-slate-300">Token Size</p>
           <p className="text-xs text-slate-600 dark:text-slate-400">
-            {tokenSize} bytes (Header: {headerSize}, Payload: {payloadSize}, Signature: {signatureSize})
+            {tokenSize} bytes (Header: {headerSize}, Payload: {payloadSize}, Signature:{" "}
+            {signatureSize})
           </p>
         </div>
       </div>
@@ -101,7 +102,10 @@ export function TokenInfo({ token, payload }: TokenInfoProps) {
       {/* Token Age */}
       {iat && (
         <div className="flex items-start gap-3 text-sm">
-          <IconAlertCircle size={18} className="mt-0.5 text-slate-500 dark:text-slate-400" />
+          <IconAlertCircle
+            size={18}
+            className="mt-0.5 text-slate-500 dark:text-slate-400"
+          />
           <div className="flex-1">
             <p className="font-medium text-slate-700 dark:text-slate-300">Token Age</p>
             <p className="text-xs text-slate-600 dark:text-slate-400">
