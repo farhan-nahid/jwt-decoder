@@ -1,6 +1,6 @@
-import { JWTDecoderApp } from "@/components/jwt-decoder"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
+import { JWTDecoderApp } from "@/components/jwt-decoder";
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
 
 export default function Page() {
   return (
@@ -11,5 +11,5 @@ export default function Page() {
       </main>
       <Footer />
     </div>
-  )
+  );
 }

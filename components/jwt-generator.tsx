@@ -28,7 +28,7 @@ export function JWTGenerator({ onGenerate }: JWTGeneratorProps) {
           iat: Math.floor(Date.now() / 1000),
           exp: Math.floor(Date.now() / 1000) + 3600,
           ...payload,
-        })
+        }),
       );
       const signature = "SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
       const token = `${headerB64}.${payloadB64}.${signature}`;
@@ -42,11 +42,7 @@ export function JWTGenerator({ onGenerate }: JWTGeneratorProps) {
 
   return (
     <>
-      <Button
-        onClick={() => setIsOpen(true)}
-        variant="outline"
-        className="gap-2"
-      >
+      <Button onClick={() => setIsOpen(true)} variant="outline" className="gap-2">
         <IconSparkles size={18} />
         Generate JWT
       </Button>
