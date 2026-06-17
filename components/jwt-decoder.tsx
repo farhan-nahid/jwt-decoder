@@ -1,20 +1,21 @@
 "use client";
 
-import { useState } from "react";
-import { decodeJWT, formatDate, isExpired, type JWTDecoded } from "@/lib/jwt-decoder";
-import { Button } from "@/components/ui/button";
-import { IconCopy, IconCheck, IconTrash } from "@tabler/icons-react";
+import { ClaimsInfo } from "@/components/claims-info";
 import { JWTGenerator } from "@/components/jwt-generator";
 import { TokenInfo } from "@/components/token-info";
-import { ClaimsInfo } from "@/components/claims-info";
+import { Button } from "@/components/ui/button";
+import { decodeJWT, formatDate, isExpired, type JWTDecoded } from "@/lib/jwt-decoder";
+import { IconCheck, IconCopy, IconTrash } from "@tabler/icons-react";
+import { useState } from "react";
 
 export function JWTDecoderApp() {
   const [token, setToken] = useState("");
   const [decoded, setDecoded] = useState<JWTDecoded | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
 
-  const handleDecode = () => {
-    const result = decodeJWT(token);
+  const handleDecode = (value:string) => {
+    setToken(value)
+    const result = decodeJWT(value);
     setDecoded(result);
   };
 
@@ -44,19 +45,13 @@ export function JWTDecoderApp() {
 
         <textarea
           value={token}
-          onChange={(e) => setToken(e.target.value)}
+          onChange={(e) => handleDecode(e.target.value)}
           placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
           className="mb-4 flex-1 resize-none rounded-lg border border-slate-300 bg-slate-50 p-4 font-mono text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-50 dark:placeholder-slate-500"
         />
 
         <div className="flex gap-2">
-          <Button
-            onClick={handleDecode}
-            disabled={!token.trim()}
-            className="flex-1 bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600"
-          >
-            Decode Token
-          </Button>
+          
           <JWTGenerator
             onGenerate={(newToken) => {
               setToken(newToken);
